@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Doxx web tool</title>
+</head>
+<body style="background:#fff; color:#000; font-family:sans-serif; font-size:16px;">
+    
+    <div class="ascii-header">
+<pre>
+________                   _____                _____                __                .__                  ___.    
+\______ \   _______  ___ _/ ____\___________  _/ ____\_ __  ____   _/  |_  ____   ____ |  |   __  _  __ ____\_ |__  
+ |    |  \ /  _ \  \/  / \   __\/  _ \_  __ \ \   __\  |  \/    \  \   __\/  _ \ /  _ \|  |   \ \/ \/ // __ \| __ \ 
+ |    `   (  <_> >    <   |  | (  <_> )  | \/  |  | |  |  /   |  \  |  | (  <_> |  <_> )  |__  \     /\  ___/| \_\ \
+/_______  /\____/__/\_ \  |__|  \____/|__|     |__| |____/|___|  /  |__|  \____/ \____/|____/   \/\_/  \___  >___  /
+        \/            \/                                       \/                                          \/    \/  
+</pre>
+</div>
+
+
+
+  Name: <input type="text"><br><br>
+
+  Second Name: <input type="text"><br><br>
+
+  Family name: <input type="text"><br><br>
+
+  Mothers Name: <input type="text"><br><br>
+
+  Fathers Name: <input type="text"><br><br>
+
+  GrandFathers Name: <input type="text"><br><br>
+
+  GrandMothers Name: <input type="text"><br><br>
+
+Victim's  Age: (insert age) <input type="number"><br><br>
+
+Mothers Victim's  Age: (insert age) <input type="number"><br><br>
+
+Fathers Victim's  Age: (insert age) <input type="number"><br><br>
+
+GrandFather's Victim's  Age: (insert age) <input type="number"><br><br>
+
+GrandMother's Victims  Age: (insert age) <input type="number"><br><br>
+
+  Address: <input type="text"><br><br>
+
+  Second Address: <input type="text"><br><br>
+
+  Gmail: <input type="email"><br><br>
+
+  Gmail Password: <input type="email"><br><br>
+
+  Other Gmail Accounts: <input type="text"><br><br>
+
+  Other Gmail Accounts Password: <input type="text"><br><br>
+
+    
+  </style>
+</head>
+<body>
+
+
+  <button onclick="copyPage()">Copy Everything</button>
+
+  <script>
+    function copyPage() {
+      // get all visible text from the body
+      const text = document.body.innerText;
+      // copy to clipboard
+      navigator.clipboard.writeText(text).then(() => {
+        alert("All text copied!");
+      }).catch(err => {
+        alert("Failed to copy: " + err);
+      });
+    }
+  </script>
+  
+    <!-- Buttons -->
+  <button onclick="showInputs()">Show All Text Inputs</button>
+
+  <!-- Where input values will be shown -->
+  <pre id="inputValues"></pre>
+
+  <script>
+    // Copy entire HTML page
+    function copyEverything() {
+      const fullPage = document.documentElement.outerHTML;
+      navigator.clipboard.writeText(fullPage).then(() => {
+        alert("Full page HTML copied!");
+      }).catch(err => {
+        alert("Failed to copy: " + err);
+      });
+    }
+
+    // Show all input values
+    function showInputs() {
+      const inputs = document.querySelectorAll("input[type='text'], input[type='email'], input[type='password']");
+      let result = "Collected input values:\n\n";
+      inputs.forEach((inp, i) => {
+        result += `Input ${i + 1} (${inp.type}): ${inp.value}\n`;
+      });
+      document.getElementById("inputValues").textContent = result;
+    }
+
+
+</body>
+</html>
